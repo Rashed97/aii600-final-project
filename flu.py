@@ -101,8 +101,11 @@ HELD_OUT_START = pd.Timestamp("2025-07-01")  # forecasts for weeks ending on or 
 TREATMENTS = ("as-is", "drop", "rescale")
 
 
-def weekly_frame(treatment):
-    """One row per forecast: what is known when week t ends, and the admissions of week t+1.
+def weekly_frame(treatment, horizon=1):
+    """One row per forecast: what is known when week t ends, and the admissions of week t+horizon.
+
+    horizon is how many weeks ahead the target week is. The project forecasts one week ahead;
+    larger values are used only to see how the error grows with the horizon.
 
     treatment says what to do with the voluntary-reporting weeks (May to October 2024):
       "as-is"   use the reported counts
@@ -113,6 +116,8 @@ def weekly_frame(treatment):
     """
     if treatment not in TREATMENTS:
         raise ValueError(f"treatment must be one of {TREATMENTS}")
+    if horizon < 1:
+        raise ValueError("horizon must be at least 1 week")
     d = load_nhsn().merge(load_nssp("All")[["week_end", "ed_flu_pct"]], on="week_end")
     d = d[d.week_end >= FIT_START].sort_values("week_end").reset_index(drop=True)
     in_window = d.regime.str.startswith("voluntary")
@@ -124,12 +129,12 @@ def weekly_frame(treatment):
     out = pd.DataFrame(
         {
             "week_known": d.week_end,
-            "week_target": d.week_end.shift(-1),
+            "week_target": d.week_end.shift(-horizon),
             "adm_now": d.adm,                       # admissions in the week just ended
             "ed_now": d.ed_flu_pct,                 # ED flu share in the week just ended, percent
-            "adm_next": d.adm.shift(-1),            # the quantity to forecast, Q
-            "hosp_next": d.hosp_reporting.shift(-1),
-            "window": in_window | in_window.shift(-1, fill_value=False),
+            "adm_next": d.adm.shift(-horizon),      # the quantity to forecast, Q
+            "hosp_next": d.hosp_reporting.shift(-horizon),
+            "window": in_window | in_window.shift(-horizon, fill_value=False),
         }
     ).dropna(subset=["adm_next"])
     if treatment == "drop":
