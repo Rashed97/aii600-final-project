@@ -1,5 +1,6 @@
 ---
 title: "Booking surge nurses for next week's flu admissions in Virginia"
+subtitle: "A week-ahead staffing decision where booking too few costs three times as much as booking too many"
 author: "Rashed Abdel-Tawab and Salma Hegab"
 format:
   revealjs:
