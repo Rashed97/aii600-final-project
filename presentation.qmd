@@ -1,5 +1,6 @@
 ---
 title: "Booking surge nurses for next week's flu admissions in Virginia"
+subtitle: "A week-ahead staffing decision where booking too few costs three times as much as booking too many"
 author: "Rashed Abdel-Tawab and Salma Hegab"
 format:
   revealjs:
@@ -14,14 +15,14 @@ format:
 
 **Each week, book surge nursing for 13% more flu admissions than the model's middle forecast for next week.**
 
-- **Who decides:** a hospital system's staffing office, a week ahead. The quantity is confirmed flu admissions in Virginia, statewide.
-- **The forecast:** this week's admissions, this week's share of ED visits that are flu, and the time of year.
-- **Why 13%:** a staffed unit costs \$650 and a shortfall is assumed to cost three times that, so the loss picks the 2/3 quantile of the forecast.
-- **Example:** the week ending 24 October 2026 had 74 admissions and an ED flu share of 0.90%. Book for 109 admissions, 130 twelve-hour shifts. 121 arrived.
+- **Who decides:** a hospital system's staffing office, one week ahead. We forecast confirmed flu admissions across Virginia.
+- **What the forecast uses:** this week's flu admissions, the share of ER visits that are flu, and the time of year.
+- **Why 13%:** staffing one admission costs \$650, and being short by one is assumed to cost three times that. So we book the level that admissions stay under two weeks out of three.
+- **Example:** the week ending 24 October 2026 had 74 admissions. The middle forecast for the next week was 96, so the rule booked for 109, which is 130 twelve-hour shifts. 121 arrived.
 
 ## Reason {.smaller}
 
-On 70 held-out weeks, July 2025 to October 2026, that the model never saw:
+Tested on 70 weeks the model never saw, July 2025 to October 2026:
 
 | Rule | Weeks short | Cost per week |
 |---|---|---|
@@ -30,33 +31,41 @@ On 70 held-out weeks, July 2025 to October 2026, that the model never saw:
 | **The model** | **24%** | **\$98,854** |
 | Perfect foresight | 0% | \$69,465 |
 
-- **It saves \$8,054 a week**, \$563,796 over the 70 weeks: 22% of what perfect foresight would save.
-- **The gain is the forecast, not the margin.** Adding a margin to last week's count is a tie.
-- **It holds at other cost ratios:** \$6,089 to \$20,942 a week at ratios of 1.5, 2 and 5.
+- **It saves \$8,054 a week**, \$563,796 over the 70 weeks. That is 22% of what perfect foresight would save.
+- **The gain comes from the forecast, not from booking extra.** Last week's count plus a margin does no better.
+- **It still wins if a shortfall costs 1.5, 2 or 5 times the cost of staffing:** by \$6,089 to \$20,942 a week.
 - **It wins in winter** (cheaper in 92% of December to February weeks) **and loses in March and April.**
 
 ## Risk {.smaller}
 
 **The rule is slow when the season takes off.**
 
+:::: {.columns}
+::: {.column width="47%"}
 - **How often:** short in 17 of 70 weeks, 24%. Usually by about 6 admissions.
-- **When it matters:** three weeks, 20 December to 3 January, hold 84% of all unmet admissions.
-- **The worst week:** booked 438, and 843 arrived. 405 admissions short, **\$789,752 in one week**. The model's whole saving over 70 weeks is \$563,796.
+- **When it matters:** three weeks, 20 December to 3 January, account for 84% of all the admissions we could not staff.
+- **The worst week:** we booked 438 and 843 arrived. That shortfall cost **\$789,752**, more than the model saved in all 70 weeks (\$563,796).
 - **Why:** in those weeks admissions were 1.8, 2.4 and 1.4 times the week before. The model forecasts next week's level from this week's, so it cannot book for a doubling.
-- **Also:** the forecast's "80%" intervals cover 69% of weeks, and it runs 11% high on average, most in March and April.
+:::
+::: {.column width="53%"}
+![](fig/takeoff.png)
+:::
+::::
+
+**Also:** the forecast's "80%" ranges cover 69% of weeks, and admissions came in 11% below the forecast on average, mostly in March and April.
 
 ## Value {.smaller}
 
 **What it is worth to be less wrong, in dollars a week:**
 
-| A forecast that is... | Worth per week |
+| To... | Worth per week |
 |---|---|
-| Perfect | \$29,389 |
-| Perfect in December to February only | \$23,173 |
-| Half as wrong every week | \$14,470 |
-| A quarter less wrong every week | \$7,234 |
-| Booked one week ahead instead of two | \$15,281 |
+| forecast perfectly | \$29,389 |
+| forecast perfectly in December to February only | \$23,173 |
+| cut every miss in half | \$14,470 |
+| cut every miss by a quarter | \$7,234 |
+| book one week ahead, not two | \$15,281 |
 
-- **A better forecast of 13 winter weeks is worth more than a better forecast of all the others together.**
-- **What would change the action:** the cost ratio. Below 2, book under the middle forecast. At 5, book 27% above it and widen the forecast first.
-- **What we would do next:** add how fast admissions are rising, and score on the counts as they were known that week.
+- **A better forecast of the 13 winter weeks is worth more than a better forecast of all the others together.**
+- **What would change the rule:** the cost of a shortfall. If it is under twice the cost of staffing, book below the middle forecast. At five times, book 27% above it.
+- **What we would do next:** teach the model how fast admissions are rising, and test it on the counts as they were known at the time.
