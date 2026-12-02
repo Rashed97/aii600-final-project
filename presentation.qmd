@@ -44,7 +44,7 @@ On 70 held-out weeks, July 2025 to October 2026, that the model never saw:
 - **When it matters:** three weeks, 20 December to 3 January, hold 84% of all unmet admissions.
 - **The worst week:** booked 438, and 843 arrived. 405 admissions short, **\$789,752 in one week**. The model's whole saving over 70 weeks is \$563,796.
 - **Why:** in those weeks admissions were 1.8, 2.4 and 1.4 times the week before. The model forecasts next week's level from this week's, so it cannot book for a doubling.
-- **Also:** the forecast's "80%" intervals cover 69% of weeks, and it runs 11% high on average, most in March and April.
+- **Also:** the forecast's "80%" intervals cover 69% of weeks, and admissions came in 11% below the forecast on average, mostly in March and April.
 
 ## Value {.smaller}
 
